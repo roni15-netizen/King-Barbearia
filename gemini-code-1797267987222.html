@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The King Barbearia | Tradição & Estilo no Meireles</title>
+  <meta name="description" content="The King Barbearia LTDA - Excelência em cortes masculinos, barboterapia e estética no Meireles, Fortaleza - CE." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0D0D',
+            charcoal: '#171717',
+            graphite: '#222222',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E6C65B',
+              dark: '#B59224',
+            },
+            ivory: '#F5F5F5',
+            ash: '#A3A3A3',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            gold: '0 10px 30px -10px rgba(212, 175, 55, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0D0D0D;
+      color: #F5F5F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3DF9B 0%, #D4AF37 50%, #A8831A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border-glow:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 35px -12px rgba(212, 175, 55, 0.22);
+    }
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(212, 175, 55, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 12% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        linear-gradient(to bottom, rgba(13, 13, 13, 0.72), rgba(13, 13, 13, 0.96)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Navegação -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Marca -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full border border-gold/60 bg-charcoal flex items-center justify-center group-hover:border-gold transition">
+          <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 18h20" />
+            <path d="M4 18l-1-9 5 4 4-7 4 7 5-4-1 9" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif text-lg sm:text-xl font-bold tracking-wider text-ivory leading-none">THE KING</span>
+          <span class="block text-[10px] tracking-[0.28em] text-gold uppercase mt-1">Barbearia</span>
+        </div>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ash">
+        <a href="#inicio" class="hover:text-gold transition">Início</a>
+        <a href="#sobre" class="hover:text-gold transition">A Barbearia</a>
+        <a href="#servicos" class="hover:text-gold transition">Serviços</a>
+        <a href="#diferenciais" class="hover:text-gold transition">Experiência</a>
+        <a href="#contato" class="hover:text-gold transition">Localização</a>
+      </nav>
+
+      <!-- CTA + Mobile Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBookingModal('Corte Real Masculino')" class="bg-gold hover:bg-gold-light text-obsidian font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow-gold cursor-pointer">
+          Agendar Horário
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg border border-white/10 text-ivory hover:border-gold/50">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-5 space-y-3 text-sm">
+      <a href="#inicio" class="block py-1.5 text-ivory hover:text-gold">Início</a>
+      <a href="#sobre" class="block py-1.5 text-ivory hover:text-gold">A Barbearia</a>
+      <a href="#servicos" class="block py-1.5 text-ivory hover:text-gold">Serviços</a>
+      <a href="#diferenciais" class="block py-1.5 text-ivory hover:text-gold">Experiência</a>
+      <a href="#contato" class="block py-1.5 text-ivory hover:text-gold">Localização & Contato</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero-pattern pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-white/10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-gold text-xs font-medium tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            Meireles • Fortaleza - CE
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] text-ivory">
+            O padrão real em <span class="gold-gradient-text italic">corte, barba</span> e cuidados masculinos.
+          </h1>
+
+          <p class="text-ash text-base sm:text-lg max-w-2xl leading-relaxed">
+            Na <strong class="text-ivory font-medium">The King Barbearia</strong>, cada detalhe é pensado para elevar sua imagem e autoestima. Precisão técnica, toalha quente e atendimento exclusivo no coração do Meireles.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button onclick="openBookingModal('Combo The King (Corte + Barba)')" class="bg-gold hover:bg-gold-light text-obsidian font-bold px-7 py-3.5 rounded-full transition shadow-gold flex items-center gap-2 cursor-pointer">
+              <span>Agendar Agora</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <a href="#servicos" class="px-7 py-3.5 rounded-full border border-white/15 hover:border-gold/60 text-ivory font-medium transition">
+              Conhecer Serviços
+            </a>
+          </div>
+
+          <!-- Indicadores rápidos -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
+            <div>
+              <p class="font-serif text-2xl font-bold text-gold">100%</p>
+              <p class="text-xs text-ash mt-0.5">Atendimento Sob Medida</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-gold">Av. Dom Luís</p>
+              <p class="text-xs text-ash mt-0.5">Localização Privilegiada</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-gold">Premium</p>
+              <p class="text-xs text-ash mt-0.5">Produtos & Estética</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão Visual / Brasão -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-charcoal border border-gold/30 p-8 sm:p-10 shadow-2xl">
+            <div class="absolute -top-3 -right-3 w-24 h-24 bg-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col items-center text-center border border-white/10 rounded-xl p-7 bg-obsidian/60">
+              <!-- Brasão SVG -->
+              <svg class="w-24 h-24 text-gold mb-4" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="1" opacity="0.5" />
+                <path d="M24 64H76" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M27 64L23 36L39 48L50 28L61 48L77 36L73 64" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+                <circle cx="23" cy="33" r="2.5" fill="currentColor" />
+                <circle cx="50" cy="24" r="3" fill="currentColor" />
+                <circle cx="77" cy="33" r="2.5" fill="currentColor" />
+              </svg>
+
+              <span class="text-[11px] uppercase tracking-[0.3em] text-gold font-semibold">Estabelecida em Fortaleza</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mt-1">THE KING BARBEARIA</h2>
+              <p class="text-xs text-ash mt-2 max-w-xs">
+                Av. Dom Luís, 655 • Meireles • Fortaleza - CE
+              </p>
+
+              <div class="w-full h-px bg-white/10 my-5"></div>
+
+              <div class="w-full space-y-2.5 text-left text-xs sm:text-sm">
+                <div class="flex justify-between">
+                  <span class="text-ash">Segunda a Sexta</span>
+                  <span class="text-ivory font-medium">09:00 às 20:00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-ash">Sábado</span>
+                  <span class="text-ivory font-medium">09:00 às 19:00</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-ash">WhatsApp Oficial</span>
+                  <a href="https://wa.me/5585996881708" target="_blank" rel="noopener" class="text-gold hover:underline font-medium">(85) 99688-1708</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre a Empresa -->
+  <section id="sobre" class="py-20 lg:py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Nossa História & Propósito</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight">
+            Mais que um corte: um ritual de confiança e sofisticação.
+          </h2>
+          <p class="text-ash leading-relaxed">
+            Fundada em <strong class="text-ivory">20 de março de 2024</strong>, a <strong class="text-ivory">The King Barbearia LTDA</strong> nasceu no bairro Meireles com a missão de unir a tradição da barbearia clássica às técnicas modernas de visagismo e cuidados estéticos masculinos.
+          </p>
+          <p class="text-ash leading-relaxed">
+            Situada estrategicamente na <strong class="text-ivory">Avenida Dom Luís, 655</strong>, oferecemos um ambiente climatizado, reservado e acolhedor para homens que valorizam pontualidade, higiene rigorosa e acabamento impecável.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="bg-charcoal border border-white/10 rounded-xl p-6 gold-border-glow transition">
+            <div class="w-10 h-10 rounded-lg bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
+                <line x1="20" y1="4" x2="8.12" y2="15.88" /><line x1="14.47" y1="14.48" x2="20" y2="20" /><line x1="8.12" y1="8.12" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ivory mb-2">Visagismo & Precisão</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Análise do formato do rosto e perfil capilar para entregar cortes clássicos, degradês modernos e alinhamentos naturais.
+            </p>
+          </div>
+
+          <div class="bg-charcoal border border-white/10 rounded-xl p-6 gold-border-glow transition">
+            <div class="w-10 h-10 rounded-lg bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ivory mb-2">Barboterapia Real</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Ritual completo com ozonioterapia, toalha quente aromatizada, esfoliação facial e hidratação profunda dos fios.
+            </p>
+          </div>
+
+          <div class="bg-charcoal border border-white/10 rounded-xl p-6 gold-border-glow transition">
+            <div class="w-10 h-10 rounded-lg bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ivory mb-2">Estética & Cuidados</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Sobrancelha na navalha ou pinça, limpeza de pele, selagem térmica e tratamentos capilares de alta performance.
+            </p>
+          </div>
+
+          <div class="bg-charcoal border border-white/10 rounded-xl p-6 gold-border-glow transition">
+            <div class="w-10 h-10 rounded-lg bg-gold/15 text-gold flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <circle cx="12" cy="11" r="3" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ivory mb-2">Endereço Nobre</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Fácil acesso na Av. Dom Luís, 655 — Meireles, uma das regiões mais tradicionais e seguras de Fortaleza.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de Serviços -->
+  <section id="servicos" class="py-20 lg:py-24 bg-charcoal/40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Menu de Serviços</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2">
+          Cuidados dignos da realeza
+        </h2>
+        <p class="text-ash text-sm sm:text-base mt-3">
+          Selecione uma categoria abaixo ou clique em agendar para reservar seu horário diretamente pelo WhatsApp.
+        </p>
+
+        <!-- Filtros -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-full bg-charcoal border border-white/10">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gold text-obsidian transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="cabelo-barba" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ash hover:text-ivory transition cursor-pointer">
+            Cabelo & Barba
+          </button>
+          <button data-filter="estetica" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ash hover:text-ivory transition cursor-pointer">
+            Estética & Cuidados
+          </button>
+          <button data-filter="combos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ash hover:text-ivory transition cursor-pointer">
+            Combos Reais
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Serviços -->
+      <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Item 1 -->
+        <div data-category="cabelo-barba" class="service-card bg-charcoal border border-white/10 rounded-xl p-6 flex flex-col justify-between gold-border-glow transition">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Cabelo</span>
+              <span class="font-serif text-xl font-bold text-gold">R$ 55</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-2">Corte Real Masculino</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              Corte na tesoura ou máquina (social, fade, navalhado), lavagem especial com shampoo refrescante e finalização com pomada premium.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-ash">Duração: ~40 min</span>
+            <button onclick="openBookingModal('Corte Real Masculino')" class="text-xs font-semibold text-gold hover:text-gold-light flex items-center gap-1 cursor-pointer">
+              Agendar <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div data-category="cabelo-barba" class="service-card bg-charcoal border border-white/10 rounded-xl p-6 flex flex-col justify-between gold-border-glow transition">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Barba</span>
+              <span class="font-serif text-xl font-bold text-gold">R$ 45</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-2">Barboterapia Tradicional</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              Modelagem completa da barba com toalha quente, óleo pré-barba, navalha descartável, massagem facial e pós-barba calmante.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-ash">Duração: ~30 min</span>
+            <button onclick="openBookingModal('Barboterapia Tradicional')" class="text-xs font-semibold text-gold hover:text-gold-light flex items-center gap-1 cursor-pointer">
+              Agendar <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div data-category="combos" class="service-card bg-charcoal border border-gold/40 rounded-xl p-6 flex flex-col justify-between gold-border-glow transition relative">
+          <span class="absolute -top-3 right-5 bg-gold text-obsidian text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Mais Pedido
+          </span>
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Combo Completo</span>
+              <span class="font-serif text-xl font-bold text-gold">R$ 90</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-2">Combo The King (Corte + Barba)</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              A experiência completa: Corte Real + Barboterapia com toalha quente, higienização capilar e finalização personalizada.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-ash">Duração: ~60 min</span>
+            <button onclick="openBookingModal('Combo The King (Corte + Barba)')" class="text-xs font-semibold text-gold hover:text-gold-light flex items-center gap-1 cursor-pointer">
+              Agendar <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div data-category="estetica" class="service-card bg-charcoal border border-white/10 rounded-xl p-6 flex flex-col justify-between gold-border-glow transition">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Estética</span>
+              <span class="font-serif text-xl font-bold text-gold">R$ 25</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-2">Sobrancelha Masculina</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              Design limpo e natural na navalha ou pinça, respeitando a simetria e a expressão masculina sem artificialidade.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-ash">Duração: ~15 min</span>
+            <button onclick="openBookingModal('Sobrancelha Masculina')" class="text-xs font-semibold text-gold hover:text-gold-light flex items-center gap-1 cursor-pointer">
+              Agendar <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div data-category="estetica" class="service-card bg-charcoal border border-white/10 rounded-xl p-6 flex flex-col justify-between gold-border-glow transition">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Tratamento</span>
+              <span class="font-serif text-xl font-bold text-gold">R$ 70</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-2">Selagem & Hidratação Capilar</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              Alinhamento dos fios, redução de volume e frizz com nutrição intensa para brilho e maciez duradouros.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-ash">Duração: ~50 min</span>
+            <button onclick="openBookingModal('Selagem & Hidratação Capilar')" class="text-xs font-semibold text-gold hover:text-gold-light flex items-center gap-1 cursor-pointer">
+              Agendar <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div data-category="combos" class="service-card bg-charcoal border border-white/10 rounded-xl p-6 flex flex-col justify-between gold-border-glow transition">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Experiência VIP</span>
+              <span class="font-serif text-xl font-bold text-gold">R$ 130</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-2">Dia de Rei (Full Experience)</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              Corte Real + Barboterapia + Sobrancelha + Limpeza Facial com máscara revitalizante. Ideal para eventos e ocasiões especiais.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-ash">Duração: ~85 min</span>
+            <button onclick="openBookingModal('Dia de Rei (Full Experience)')" class="text-xs font-semibold text-gold hover:text-gold-light flex items-center gap-1 cursor-pointer">
+              Agendar <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais / Experiência -->
+  <section id="diferenciais" class="py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-gradient-to-br from-charcoal via-charcoal to-obsidian border border-gold/25 p-8 sm:p-12">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Atendimento Exclusivo</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">
+              Agende sem espera e tenha seu horário garantido.
+            </h2>
+            <p class="text-ash leading-relaxed">
+              Respeitamos o seu tempo. Nossa agenda é organizada para oferecer pontualidade, café expresso cortesia, ambiente climatizado e profissionais especializados no público masculino.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <button onclick="openBookingModal('Corte Real Masculino')" class="w-full sm:w-auto bg-gold hover:bg-gold-light text-obsidian font-bold px-8 py-4 rounded-full transition shadow-gold text-center cursor-pointer">
+              Reservar Horário Online
+            </button>
+            <a href="tel:+5585996881708" class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/15 hover:border-gold text-ivory font-medium text-center transition">
+              Ligar: (85) 99688-1708
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato & Localização -->
+  <section id="contato" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <!-- Informações -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Onde Estamos</span>
+            <h2 class="font-serif text-3xl font-bold text-ivory mt-2">Visite a The King Barbearia</h2>
+            <p class="text-ash text-sm mt-2">
+              Estamos prontos para receber você no coração do Meireles, em Fortaleza.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-xl bg-charcoal border border-white/10">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Endereço Oficial</p>
+              <p class="text-ivory font-medium mt-1">Avenida Dom Luís, 655</p>
+              <p class="text-ash">Meireles • Fortaleza - CE • CEP 60160-196</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-charcoal border border-white/10">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Telefone & WhatsApp</p>
+              <p class="text-ivory font-medium mt-1">(85) 99688-1708</p>
+              <a href="https://wa.me/5585996881708" target="_blank" rel="noopener" class="inline-block text-xs text-gold hover:underline mt-1">
+                Iniciar conversa no WhatsApp →
+              </a>
+            </div>
+
+            <div class="p-4 rounded-xl bg-charcoal border border-white/10">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Como Chegar</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Dom+Luis+655+Meireles+Fortaleza+CE" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-ivory hover:text-gold font-medium mt-1 transition">
+                <span>Abrir rota no Google Maps</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário Rápido -->
+        <div class="lg:col-span-7">
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-8">
+            <h3 class="font-serif text-2xl font-bold text-ivory">Solicitar Agendamento Rápido</h3>
+            <p class="text-sm text-ash mt-1 mb-6">
+              Preencha os campos abaixo e enviaremos sua solicitação formatada diretamente para nossa recepção no WhatsApp.
+            </p>
+
+            <form id="quickBookingForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-ash mb-1.5">Seu Nome</label>
+                  <input type="text" id="clientName" required placeholder="Ex: Carlos Eduardo" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-ash mb-1.5">Seu Telefone / WhatsApp</label>
+                  <input type="tel" id="clientPhone" required placeholder="(85) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-ash mb-1.5">Serviço Desejado</label>
+                  <select id="serviceSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold">
+                    <option value="Combo The King (Corte + Barba)">Combo The King (Corte + Barba) - R$ 90</option>
+                    <option value="Corte Real Masculino">Corte Real Masculino - R$ 55</option>
+                    <option value="Barboterapia Tradicional">Barboterapia Tradicional - R$ 45</option>
+                    <option value="Sobrancelha Masculina">Sobrancelha Masculina - R$ 25</option>
+                    <option value="Selagem & Hidratação Capilar">Selagem & Hidratação Capilar - R$ 70</option>
+                    <option value="Dia de Rei (Full Experience)">Dia de Rei (Full Experience) - R$ 130</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-ash mb-1.5">Data & Turno Preferido</label>
+                  <input type="text" id="preferredTime" required placeholder="Ex: Amanhã às 16h" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-gold hover:bg-gold-light text-obsidian font-bold py-3.5 rounded-xl transition shadow-gold cursor-pointer">
+                Confirmar e Enviar para WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Corporativo -->
+  <footer class="bg-charcoal border-t border-white/10 py-12 text-xs text-ash">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+        <div>
+          <span class="font-serif text-lg font-bold text-ivory tracking-wider">THE KING BARBEARIA</span>
+          <p class="mt-1 text-ash">Cabelos, Barba e Estética Masculina em Fortaleza - CE.</p>
+        </div>
+        <div class="flex flex-wrap gap-6">
+          <a href="#inicio" class="hover:text-gold transition">Início</a>
+          <a href="#sobre" class="hover:text-gold transition">A Barbearia</a>
+          <a href="#servicos" class="hover:text-gold transition">Serviços</a>
+          <a href="#contato" class="hover:text-gold transition">Contato</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 leading-relaxed">
+        <div>
+          <p class="text-ivory font-medium">THE KING BARBEARIA LTDA — CNPJ: 54.395.882/0001-60</p>
+          <p>Av. Dom Luís, 655 — Meireles, Fortaleza - CE, CEP 60160-196 • Tel: (85) 99688-1708</p>
+        </div>
+        <p class="sm:text-right text-ash">
+          © <span id="currentYear"></span> The King Barbearia LTDA. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Agendamento -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-gold/40 rounded-2xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeBookingModal()" aria-label="Fechar" class="absolute top-4 right-4 text-ash hover:text-ivory p-1 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Reserva Online</span>
+      <h3 class="font-serif text-2xl font-bold text-ivory mt-1">Agendar na The King</h3>
+      <p class="text-xs text-ash mt-1 mb-5">Protocolo instantâneo enviado para nossa equipe no Meireles.</p>
+
+      <form id="modalBookingForm" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-ash mb-1">Nome Completo</label>
+          <input type="text" id="modalName" required placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-ash mb-1">Serviço</label>
+          <select id="modalService" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold">
+            <option value="Combo The King (Corte + Barba)">Combo The King (Corte + Barba) - R$ 90</option>
+            <option value="Corte Real Masculino">Corte Real Masculino - R$ 55</option>
+            <option value="Barboterapia Tradicional">Barboterapia Tradicional - R$ 45</option>
+            <option value="Sobrancelha Masculina">Sobrancelha Masculina - R$ 25</option>
+            <option value="Selagem & Hidratação Capilar">Selagem & Hidratação Capilar - R$ 70</option>
+            <option value="Dia de Rei (Full Experience)">Dia de Rei (Full Experience) - R$ 130</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-ash mb-1">Dia e Horário Desejados</label>
+          <input type="text" id="modalDateTime" required placeholder="Ex: Sexta-feira às 17:30" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-ivory text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <button type="submit" class="w-full bg-gold hover:bg-gold-light text-obsidian font-bold py-3 rounded-xl transition shadow-gold cursor-pointer">
+          Enviar Agendamento via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Filtro de serviços
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
+          b.classList.add('text-ash', 'font-medium');
+        });
+        btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
+        btn.classList.remove('text-ash', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        serviceCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Agendamento
+    const bookingModal = document.getElementById('bookingModal');
+    const modalServiceSelect = document.getElementById('modalService');
+
+    function openBookingModal(serviceName) {
+      if (serviceName) {
+        modalServiceSelect.value = serviceName;
+      }
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+    }
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    function sendToWhatsApp(name, service, dateTime, phone = '') {
+      const protocol = 'TK-' + Math.floor(1000 + Math.random() * 9000);
+      const phoneLine = phone ? `%0A*Telefone:* ${encodeURIComponent(phone)}` : '';
+      const message =
+        `Olá, *The King Barbearia*! Gostaria de solicitar um agendamento:%0A%0A` +
+        `*Protocolo:* ${protocol}%0A` +
+        `*Cliente:* ${encodeURIComponent(name)}${phoneLine}%0A` +
+        `*Serviço:* ${encodeURIComponent(service)}%0A` +
+        `*Horário desejado:* ${encodeURIComponent(dateTime)}%0A%0A` +
+        `_Unidade: Av. Dom Luís, 655 - Meireles_`;
+
+      window.open(`https://wa.me/5585996881708?text=${message}`, '_blank', 'noopener');
+    }
+
+    document.getElementById('modalBookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const service = modalServiceSelect.value;
+      const dateTime = document.getElementById('modalDateTime').value.trim();
+      sendToWhatsApp(name, service, dateTime);
+      closeBookingModal();
+    });
+
+    document.getElementById('quickBookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const dateTime = document.getElementById('preferredTime').value.trim();
+      sendToWhatsApp(name, service, dateTime, phone);
+    });
+  </script>
+</body>
+</html>
